@@ -4,10 +4,22 @@
 
 The Frost package owns only three Plasma style directories. Changing the application style package is optional. Keep your working Darkly package archive for rollback. Confirm your AUR recipe builds both the decoration and the KWin effect before switching.
 
-For the darkly-qt6-git package, fetch the current AUR recipe into a fresh directory. Inspect PKGBUILD and any scripts. In that directory run `makepkg -Cs` to build without installing the result. List the output paths with `makepkg --packagelist`. From this repository run the following with the actual non-debug archive path.
+Use **darkly-git**. The [old darkly-qt6-git recipe](https://github.com/archlinux/aur/blob/d3205dd012ee14dac3998f042334fa304d0ed8af/PKGBUILD) is a migration package that depends on [darkly-git](https://github.com/archlinux/aur/blob/31d0e9d716d9f9f5f279132df2e28b4bfd9e4390/PKGBUILD). The old archive does not contain the plugins. The new recipe builds the upstream Git checkout and relies on Darkly's CMake defaults for the decoration and floating-titlebar effect.
+
+In a fresh directory next to the darkly-frost clone, run the following one command at a time. Review the PKGBUILD before building. Use your regular account. The build can install dependencies and leaves your current decoration installed.
 
 ```sh
-bash tools/check-aur.sh /path/to/darkly-qt6-git.pkg.tar.zst
+git clone https://aur.archlinux.org/darkly-git.git
+cd darkly-git
+less PKGBUILD
+makepkg -Cs
+makepkg --packagelist
+```
+
+Use the exact non-debug file path printed above in place of the example path below.
+
+```sh
+bash ../darkly-frost/tools/check-aur.sh /path/to/darkly-git.pkg.tar.zst
 ```
 
 If the helper reports a missing file, keep your working installation. Inspect the recipe for both WITH_DECORATIONS and WITH_KWIN_EFFECT and check CMake output for skipped KWin dependencies. A file check cannot establish ABI compatibility.

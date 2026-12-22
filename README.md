@@ -33,6 +33,6 @@ No Darkly app style, decoration, KWin binary, desktop settings or user files are
 
 ## Darkly updates
 
-Your regular Darkly installation can track the AUR independently. See [maintenance and migration](docs/maintenance.md) before replacing a build that supplies the floating titlebar. To pick up reviewed changes here, use `git pull --ff-only` and `makepkg -Csi` in this directory.
+Your regular Darkly installation can track [darkly-git](https://aur.archlinux.org/packages/darkly-git) independently. The old darkly-qt6-git name now points to a migration package. See [maintenance and migration](docs/maintenance.md) before replacing a build that supplies the floating titlebar. To pick up reviewed changes here, use `git pull --ff-only` and `makepkg -Csi` in this directory.
 
 The upstream artwork is GPLv2. Darkly credits Nostrum - Future Retro, ChromeOS Plasma, Breeze and Andromeda Plasma. Generated SVGs include a modification notice. The editable source and license ship with the styles. This is an independent derivative.
