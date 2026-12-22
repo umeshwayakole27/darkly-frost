@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 from xml.etree import ElementTree as ET
 
-from generate import FILES, SLICES, SOLID, STYLES, WIDGET
+from generate import CONTROL_RIMS, FILES, SLICES, SOLID, STYLES, WIDGET
 
 
 def index(path):
@@ -29,7 +29,16 @@ def verify(root, output):
             assert config.getboolean(section, "enabled") == (values != SOLID)
         for original in source.glob("*/*.svg*"):
             path = original.relative_to(source)
-            if str(path) not in FILES:
+            if str(path) in CONTROL_RIMS:
+                before, after = index(original), index(dest / path)
+                removed = CONTROL_RIMS[str(path)][1]
+                assert set(before) - set(after) == removed, path
+                for key, node in after.items():
+                    assert before[key].attrib == node.attrib, (path, key)
+                    assert [n.get("id") for n in node] == [
+                        n.get("id") for n in before[key] if n.get("id") not in removed
+                    ], (path, key)
+            elif str(path) not in FILES:
                 assert original.read_bytes() == (dest / path).read_bytes(), path
         for path, normal in zip(FILES, values, strict=True):
             original = index(source / path)

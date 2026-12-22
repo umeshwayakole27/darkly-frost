@@ -1,5 +1,5 @@
 pkgname=darkly-frost
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc='Darkly Frost, Frost Air and a shared opaque Plasma style with flat frame edges'
 arch=(any)
@@ -10,7 +10,7 @@ makedepends=(git python)
 _commit=ffd6955019c9f2efe62acb63ec15c9da4e5402a9
 source=("darkly-upstream::git+https://github.com/Bali10050/Darkly.git#commit=$_commit"
         'generate.py' 'verify.py')
-sha256sums=('SKIP' '89e0dfbc5236534bff3cad52cc35de831c63e41c4ace7b2cf60daeebc43881a9' '2da17e6f0a285c8f5fbefc301b4932fb96d3eb3c3436aa470b1d51aaef680c2b')
+sha256sums=('SKIP' '0da4b3bba456a2a7d5aa26a235ad75ac91224490f933105f2798dbb6da14fbd2' 'fc1a6608d406004beb44802f3373ce972605e3fccb97aab4f9a5cb4789f60a78')
 
 prepare() {
     [[ $(git -C "$srcdir/darkly-upstream" rev-parse HEAD) == "$_commit" ]] || return 1

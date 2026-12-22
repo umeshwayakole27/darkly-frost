@@ -27,6 +27,22 @@ jobs:
           cd /home/builder/project
           runuser -u builder -- makepkg --cleanbuild --noconfirm
           runuser -u builder -- bash tests/render.sh src/styles
+      - name: Save tested Arch package
+        uses: actions/upload-artifact@v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: darkly-frost-arch
+          path: /home/builder/project/*.pkg.tar.zst
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save ready-to-use Plasma styles
+        uses: actions/upload-artifact@v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: darkly-frost-styles
+          path: /home/builder/project/src/styles/
+          if-no-files-found: error
+          retention-days: 30
       - name: Check for a newer upstream release
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: bash tools/upstream.sh --check

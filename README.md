@@ -1,6 +1,6 @@
 # Darkly Frost
 
-One independent Arch package for Plasma 6. Based on [Darkly by Bali10050](https://github.com/Bali10050/Darkly), initially v0.6.1. The generator removes the bright strip across the top of each frame and the darker side and bottom strips. It retains the rounded geometry, color scheme, mask and soft outer shadow. It also softens the desktop widget shadow. The result aims for Breeze's quieter edges.
+One independent Arch package for Plasma 6. Based on [Darkly by Bali10050](https://github.com/Bali10050/Darkly), initially v0.6.1. The generator removes the bright strip across the top of each frame and the darker side and bottom strips. It retains the rounded geometry, color scheme, mask and soft outer shadow. It also softens the desktop widget shadow and removes the white bevels on task buttons, tabs, slider handles and switches. Task state colors, progress indicators and group arrows remain visible. The result aims for Breeze's quieter edges.
 
 | Plasma Style | Panel | Popups | Widget background | Tooltip |
 | --- | ---: | ---: | ---: | ---: |
@@ -8,9 +8,11 @@ One independent Arch package for Plasma 6. Based on [Darkly by Bali10050](https:
 | Darkly Frost Air (Adaptive) | 46% | 51% | 62% | 70% |
 | Darkly Frost (Opaque) | 100% | 100% | 100% | 100% |
 
-Values are base opacity. The two adaptive styles also include full opacity artwork. The third entry combines the two identical opaque variants. Only Plasma backgrounds change. App-drawn borders, task highlights, widget-specific QML separators and the Darkly window decoration have separate controls.
+Values are base opacity. The two adaptive styles also include full opacity artwork. The third entry combines the two identical opaque variants. Only Plasma backgrounds change. App-drawn borders, widget-specific QML separators and the Darkly window decoration have separate controls.
 
 ## Install on Arch
+
+The [Arch workflow](https://github.com/umeshwayakole27/darkly-frost/actions/workflows/arch.yml) retains two downloadable artifacts for 30 days after successful main builds. Use the Arch package or the standalone styles. For the standalone ZIP, extract the three style folders into `~/.local/share/plasma/desktoptheme/`. Avoid keeping a second copy of the same ID there if you later use the Arch package, since the per-user copy will take priority.
 
 Use a fully updated Arch system with base-devel and Git. Review the recipe and run as your usual user.
 
