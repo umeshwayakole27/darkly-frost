@@ -1,0 +1,32 @@
+name: Arch package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: archlinux:base-devel
+    steps:
+      - name: Prepare Arch
+        run: pacman -Syu --noconfirm --needed git python libplasma qt6-svg
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build as an unprivileged user
+        run: |
+          useradd -m builder
+          cp -r . /home/builder/project
+          chown -R builder:builder /home/builder/project
+          cd /home/builder/project
+          runuser -u builder -- makepkg --cleanbuild --noconfirm
+          runuser -u builder -- bash tests/render.sh src/styles
+      - name: Check for a newer upstream release
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: bash tools/upstream.sh --check

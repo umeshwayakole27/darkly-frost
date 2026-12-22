@@ -1,0 +1,10 @@
+/src/
+/pkg/
+/*-upstream/
+/build/
+/styles/
+*.pkg.tar*
+*.src.tar*
+*.log
+__pycache__/
+*.pyc
