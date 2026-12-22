@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 pin=$(sed -n 's/^_commit=//p' PKGBUILD)
-url=$(sed -n 's/^source=.*::git+\([^#]*\)#.*/\1/p' PKGBUILD)
+url=https://github.com/Bali10050/Darkly.git
 [[ $pin =~ ^[a-f0-9]{40}$ && $url == https://github.com/* ]] || exit 1
 refs=$(git ls-remote --sort=-version:refname "$url" HEAD 'refs/tags/*')
 head=$(awk '$2=="HEAD"{print $1}' <<<"$refs")

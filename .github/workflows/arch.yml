@@ -26,6 +26,8 @@ jobs:
           chown -R builder:builder /home/builder/project
           cd /home/builder/project
           runuser -u builder -- makepkg --cleanbuild --noconfirm
+          runuser -u builder -- bash tests/run.sh src/frost-artwork
+          runuser -u builder -- bash tests/offline.sh
           runuser -u builder -- bash tests/render.sh src/styles
       - name: Save tested Arch package
         uses: actions/upload-artifact@v6

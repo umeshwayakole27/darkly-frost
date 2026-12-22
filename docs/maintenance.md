@@ -37,7 +37,13 @@ Expect `b true` with the effect enabled. Reinstall your saved working build if n
 1. Run `bash tools/upstream.sh`. Compare the pinned commit with the latest stable release, especially desktoptheme, plasmarc, metadata and new selector directories. The scheduled workflow flags a changed stable tag via a failed check. No automatic merge or installation occurs.
 2. If upstream already meets the need, test the stock style before retiring a transformation. When both opacity settings produce the same output, retain just the shared opaque profile. Keep existing style IDs stable across updates.
 3. Check out the proposed Darkly commit elsewhere. Run `bash tests/run.sh /path/to/Darkly`. An unfamiliar edge must stop generation for manual review. Inspect any new gradient, mask or margin instead of loosening the check. Update the expected artwork and drift fixture together.
-4. Update _commit and bump pkgver or pkgrel. Use `updpkgsums` from pacman-contrib when local sources change. Review checksums. Run `makepkg -Cfs` and test in Plasma. Keep source edits outside makepkg's src directory. Generate .SRCINFO with `makepkg --printsrcinfo > .SRCINFO` if publishing an AUR recipe.
+4. Update _commit and bump pkgver or pkgrel. From this repo run
+   `python tools/snapshot.py /path/to/Darkly` against the reviewed clean tree at
+   that exact revision. Compare `git -C /path/to/Darkly rev-parse HEAD` to _commit
+   first. Inspect `tar -tJf frost-artwork.tar.xz` and commit the refreshed archive.
+   Keep the archive small and preserve COPYING. No Git clone or remote source
+   belongs in the package build. Run `bash tests/offline.sh` after refreshing hashes.
+   Use `updpkgsums` from pacman-contrib when local sources change. Review checksums. Run `makepkg -Cfs` and test in Plasma. Keep source edits outside makepkg's src directory. Generate .SRCINFO with `makepkg --printsrcinfo > .SRCINFO` if publishing an AUR recipe.
 5. Compare a floating panel and an attached panel at 100% and 125% scale against bright and dark wallpapers. Inspect all sides, launcher, tray popup, desktop widget and tooltip. Check the three panel choices and confirm Adaptive both with and without a touching window. Verify Air is more transparent than Frost. Switch back to stock Darkly for comparison.
 
 After a default makepkg build, run `bash tests/render.sh src/styles` with qt6-svg and pkgconf installed. The pixel check covers the straight runs of panel, dialog and tooltip frames. Widget frames include an exterior shadow, so use the XML checks and inspect those visually.

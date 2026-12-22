@@ -10,6 +10,24 @@ One independent Arch package for Plasma 6. Based on [Darkly by Bali10050](https:
 
 Values are base opacity. The two adaptive styles also include full opacity artwork. The third entry combines the two identical opaque variants. Only Plasma backgrounds change. App-drawn borders, widget-specific QML separators and the Darkly window decoration have separate controls.
 
+## Data usage
+
+Starting with 1.0.1-2, the source includes a small compressed snapshot of the
+artwork and its license. Building and rebuilding Frost requires no Darkly
+checkout or remote sources. Pacman can still download missing dependencies.
+The developer release check runs separately. It never runs during installation.
+
+For an existing clone, run this inside the darkly-frost directory.
+
+```sh
+git pull --ff-only && grep -q 'frost-artwork.tar.xz' PKGBUILD && makepkg -Csi
+```
+
+The guard prevents running the old large download if updating fails. With
+dependencies already installed, a local rebuild can use `makepkg -Cf` offline.
+Old darkly-upstream caches can be left alone. Never place personal files
+under src because clean builds replace it.
+
 ## Install on Arch
 
 The [Arch workflow](https://github.com/umeshwayakole27/darkly-frost/actions/workflows/arch.yml) retains two downloadable artifacts for 30 days after successful main builds. Use the Arch package or the standalone styles. For the standalone ZIP, extract the three style folders into `~/.local/share/plasma/desktoptheme/`. Avoid keeping a second copy of the same ID there if you later use the Arch package, since the per-user copy will take priority.
@@ -17,7 +35,7 @@ The [Arch workflow](https://github.com/umeshwayakole27/darkly-frost/actions/work
 Use a fully updated Arch system with base-devel and Git. Review the recipe and run as your usual user.
 
 ```sh
-git clone https://github.com/umeshwayakole27/darkly-frost.git
+git clone --depth 1 https://github.com/umeshwayakole27/darkly-frost.git
 cd darkly-frost
 makepkg -si
 ```
